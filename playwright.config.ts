@@ -23,8 +23,8 @@ export default defineConfig({
           reuseExistingServer: !process.env.CI,
         },
         {
-          // Same app with the account API enabled (tests fake the API itself).
-          command: "npm run dev -- --port 4174",
+          // Use a separate Vite mode so both test servers can run concurrently.
+          command: "npm run dev -- --port 4174 --mode e2e-account",
           url: "http://127.0.0.1:4174",
           reuseExistingServer: !process.env.CI,
           env: { VITE_ACCOUNT_API_URL: "/api" },

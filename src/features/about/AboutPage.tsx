@@ -1,6 +1,6 @@
 import { useT, useLanguage, t } from "../../lib/i18n.ts";
 
-import { Github, Heart, ExternalLink } from "lucide-react";
+import { ExternalLink, GitFork, Heart } from "lucide-react";
 
 const url = "https://github.com/remb0/label-studio";
 const credits = [
@@ -58,7 +58,7 @@ export function AboutPage() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Github size={16} /> @remb0 <ExternalLink size={12} />
+            @remb0 <ExternalLink size={12} />
           </a>
         </article>
         <article className="studio-card">
@@ -75,7 +75,7 @@ export function AboutPage() {
           </a>
         </article>
         <article className="studio-card">
-          <Github size={26} />
+          <GitFork aria-hidden="true" size={26} />
           <h2>GitHub</h2>
           <p>
             {tx("MIT licensed · community driven · contributions welcome.")}

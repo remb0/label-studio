@@ -30,7 +30,7 @@
     "fflate": "^0.8.4",
     "jsbarcode": "^3.12.3",
     "konva": "^10.13.0",
-    "lucide-react": "^0.577.0",
+    "lucide-react": "^1.91.0",
     "mysql2": "^3.26.1",
     "nodemailer": "10.6.4",
     "qrcode": "^1.5.4",

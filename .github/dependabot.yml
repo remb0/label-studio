@@ -4,6 +4,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Keep the declarations on the Node 24 runtime used by CI and Docker.
+      - dependency-name: "@types/node"
+        versions: [">=25"]
     groups:
       npm-minor-patch:
         update-types:

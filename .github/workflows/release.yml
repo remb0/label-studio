@@ -19,6 +19,7 @@ jobs:
        github.event.workflow_run.head_branch == 'main' &&
        github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
       packages: write
@@ -42,6 +43,8 @@ jobs:
       - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         id: build
         with:
+          cache-from: type=gha,scope=label-build
+          cache-to: type=gha,mode=max,scope=label-build
           context: .
           push: true
           tags: ghcr.io/remb0/label-studio:${{ steps.source.outputs.commit }}
@@ -51,6 +54,8 @@ jobs:
       - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         id: api-build
         with:
+          cache-from: type=gha,scope=label-api-build
+          cache-to: type=gha,mode=max,scope=label-api-build
           context: .
           file: server/Dockerfile
           push: true
@@ -66,6 +71,7 @@ jobs:
        github.event.workflow_run.head_branch == 'main' &&
        github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: [self-hosted, Linux, X64, label-studio-deploy]
+    timeout-minutes: 20
     permissions:
       contents: read
       packages: read
